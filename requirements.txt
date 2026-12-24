@@ -1,0 +1,8 @@
+pymupdf
+python-dotenv
+sentence-transformers
+chromadb
+rank-bm25
+numpy
+pandas
+pytest
