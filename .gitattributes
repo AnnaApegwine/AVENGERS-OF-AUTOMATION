@@ -1,0 +1,2 @@
+# Keep source files byte-for-byte so the checksums in data/README.md stay valid.
+data/source/** -text
