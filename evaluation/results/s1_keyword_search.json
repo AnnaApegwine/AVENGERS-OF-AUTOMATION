@@ -1,0 +1,375 @@
+{
+  "system": "S1 keyword search (BM25)",
+  "run_date": "2026-12-31",
+  "corpus": "data/processed/constitute_1996_articles.jsonl",
+  "questions": 24,
+  "summary": {
+    "hit@1": 0.458,
+    "hit@3": 0.583,
+    "hit@5": 0.625,
+    "mrr@5": 0.524
+  },
+  "results": [
+    {
+      "id": "Q01",
+      "question": "Can a Ghanaian hold dual citizenship?",
+      "expected_articles": [
+        8
+      ],
+      "rank_of_first_correct": 1,
+      "top_results": [
+        "Article 8",
+        "Article 10",
+        "Article 9",
+        "Article 39",
+        "Article 7"
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "At what age can a citizen vote?",
+      "expected_articles": [
+        42
+      ],
+      "rank_of_first_correct": 1,
+      "top_results": [
+        "Article 42",
+        "Article 6",
+        "Article 62",
+        "Article 7",
+        "Article 8"
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "How long can the police hold someone before taking them to court?",
+      "expected_articles": [
+        14
+      ],
+      "rank_of_first_correct": null,
+      "top_results": [
+        "Article 202",
+        "Article 20",
+        "Article 23",
+        "Article 100",
+        "Article 200"
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "How many terms can a President serve?",
+      "expected_articles": [
+        66
+      ],
+      "rank_of_first_correct": null,
+      "top_results": [
+        "Second Schedule, oath 9",
+        "Article 119",
+        "Article 235",
+        "Article 44",
+        "Article 223"
+      ]
+    },
+    {
+      "id": "Q05",
+      "question": "What are the qualifications for becoming President?",
+      "expected_articles": [
+        62
+      ],
+      "rank_of_first_correct": 2,
+      "top_results": [
+        "Article 247",
+        "Article 62",
+        "Article 278",
+        "Article 221",
+        "Article 263"
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "How can the President be removed from office?",
+      "expected_articles": [
+        69
+      ],
+      "rank_of_first_correct": 2,
+      "top_results": [
+        "Article 224",
+        "Article 69",
+        "Article 264",
+        "Article 68",
+        "Article 191"
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "Can the government take my land or house?",
+      "expected_articles": [
+        20
+      ],
+      "rank_of_first_correct": null,
+      "top_results": [
+        "Article 257",
+        "Article 258",
+        "Second Schedule, oath 8",
+        "Article 266",
+        "Second Schedule, oath 7"
+      ]
+    },
+    {
+      "id": "Q08",
+      "question": "Is basic education free?",
+      "expected_articles": [
+        25,
+        38
+      ],
+      "rank_of_first_correct": 1,
+      "top_results": [
+        "Article 25",
+        "Article 38",
+        "Article 34",
+        "Article 37",
+        "Article 231"
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "What rights do mothers have before and after childbirth?",
+      "expected_articles": [
+        27
+      ],
+      "rank_of_first_correct": 1,
+      "top_results": [
+        "Article 27",
+        "Article 216",
+        "Article 22",
+        "First Schedule, section 11",
+        "First Schedule, section 9"
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "How does the Constitution protect children?",
+      "expected_articles": [
+        28
+      ],
+      "rank_of_first_correct": 1,
+      "top_results": [
+        "Article 28",
+        "Article 27",
+        "Article 37",
+        "Second Schedule, oath 5",
+        "Second Schedule, oath 6"
+      ]
+    },
+    {
+      "id": "Q11",
+      "question": "What rights do people with disabilities have?",
+      "expected_articles": [
+        29
+      ],
+      "rank_of_first_correct": null,
+      "top_results": [
+        "Article 233",
+        "Preamble",
+        "Article 37",
+        "Article 35",
+        "Article 165"
+      ]
+    },
+    {
+      "id": "Q12",
+      "question": "Is censorship of the media allowed?",
+      "expected_articles": [
+        162
+      ],
+      "rank_of_first_correct": 1,
+      "top_results": [
+        "Article 162",
+        "Article 50",
+        "Article 282",
+        "Article 167",
+        "Article 163"
+      ]
+    },
+    {
+      "id": "Q13",
+      "question": "Who appoints the Chief Justice?",
+      "expected_articles": [
+        144
+      ],
+      "rank_of_first_correct": null,
+      "top_results": [
+        "First Schedule, section 11",
+        "Article 44",
+        "Article 146",
+        "Second Schedule, oath 4",
+        "Article 142"
+      ]
+    },
+    {
+      "id": "Q14",
+      "question": "Who are the members of the National Media Commission?",
+      "expected_articles": [
+        166
+      ],
+      "rank_of_first_correct": 3,
+      "top_results": [
+        "First Schedule, section 9",
+        "Article 168",
+        "Article 166",
+        "Article 171",
+        "Article 172"
+      ]
+    },
+    {
+      "id": "Q15",
+      "question": "Who owns the minerals found in Ghana?",
+      "expected_articles": [
+        257
+      ],
+      "rank_of_first_correct": null,
+      "top_results": [
+        "Article 1",
+        "Article 269",
+        "Article 6",
+        "Article 94",
+        "Article 97"
+      ]
+    },
+    {
+      "id": "Q16",
+      "question": "Can a chief take part in active party politics?",
+      "expected_articles": [
+        276
+      ],
+      "rank_of_first_correct": 1,
+      "top_results": [
+        "Article 276",
+        "Article 100",
+        "Article 97",
+        "Article 55",
+        "Article 156"
+      ]
+    },
+    {
+      "id": "Q17",
+      "question": "How is stool land revenue shared?",
+      "expected_articles": [
+        267
+      ],
+      "rank_of_first_correct": 1,
+      "top_results": [
+        "Article 267",
+        "Article 266",
+        "Article 257",
+        "Article 295",
+        "First Schedule, section 12"
+      ]
+    },
+    {
+      "id": "Q18",
+      "question": "Can Parliament make Ghana a one-party state?",
+      "expected_articles": [
+        3
+      ],
+      "rank_of_first_correct": null,
+      "top_results": [
+        "Article 55",
+        "Article 166",
+        "Article 92",
+        "Article 89",
+        "Article 232"
+      ]
+    },
+    {
+      "id": "Q19",
+      "question": "How can an entrenched provision be amended?",
+      "expected_articles": [
+        290
+      ],
+      "rank_of_first_correct": 4,
+      "top_results": [
+        "Article 289",
+        "Article 291",
+        "Article 292",
+        "Article 290",
+        "First Schedule, section 37"
+      ]
+    },
+    {
+      "id": "Q20",
+      "question": "Which public officers must declare their assets?",
+      "expected_articles": [
+        286
+      ],
+      "rank_of_first_correct": 1,
+      "top_results": [
+        "Article 286",
+        "First Schedule, section 5",
+        "Article 55",
+        "First Schedule, section 32",
+        "Article 170"
+      ]
+    },
+    {
+      "id": "Q21",
+      "question": "What does the Commission on Human Rights and Administrative Justice do?",
+      "expected_articles": [
+        218
+      ],
+      "rank_of_first_correct": null,
+      "top_results": [
+        "Article 216",
+        "First Schedule, section 11",
+        "Article 287",
+        "Article 221",
+        "First Schedule, section 9"
+      ]
+    },
+    {
+      "id": "Q22",
+      "question": "Where can I go if my human rights are violated?",
+      "expected_articles": [
+        33
+      ],
+      "rank_of_first_correct": null,
+      "top_results": [
+        "Second Schedule, oath 7",
+        "Second Schedule, oath 8",
+        "Article 216",
+        "Article 165",
+        "Second Schedule, oath 6"
+      ]
+    },
+    {
+      "id": "Q23",
+      "question": "When must a by-election be held after a member of Parliament dies?",
+      "expected_articles": [
+        112
+      ],
+      "rank_of_first_correct": 1,
+      "top_results": [
+        "Article 112",
+        "Article 63",
+        "Article 50",
+        "Article 246",
+        "Article 97"
+      ]
+    },
+    {
+      "id": "Q24",
+      "question": "Can anyone be forced to work?",
+      "expected_articles": [
+        16
+      ],
+      "rank_of_first_correct": 1,
+      "top_results": [
+        "Article 16",
+        "Article 24",
+        "Article 98",
+        "Article 34",
+        "Article 128"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 
+rootdir: <repository root>
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 12 items
+
+tests/test_constitute_text.py::test_all_299_articles_once_and_in_order PASSED [  8%]
+tests/test_constitute_text.py::test_every_record_has_text_and_a_unique_id PASSED [ 16%]
+tests/test_constitute_text.py::test_all_26_chapters_present PASSED       [ 25%]
+tests/test_constitute_text.py::test_act_527_wording_is_present PASSED    [ 33%]
+tests/test_constitute_text.py::test_known_source_errors_are_flagged PASSED [ 41%]
+tests/test_constitute_text.py::test_saved_jsonl_matches_the_source PASSED [ 50%]
+tests/test_constitute_text.py::test_source_checksums_match_readme PASSED [ 58%]
+tests/test_keyword_search.py::test_tokenize_lowercases_and_drops_stopwords PASSED [ 66%]
+tests/test_keyword_search.py::test_exact_title_words_find_the_article PASSED [ 75%]
+tests/test_keyword_search.py::test_results_are_ranked_and_limited PASSED [ 83%]
+tests/test_keyword_search.py::test_unknown_words_return_nothing PASSED   [ 91%]
+tests/test_keyword_search.py::test_questions_are_well_formed PASSED      [100%]
+
+============================= 12 passed in 1.11s ==============================

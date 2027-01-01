@@ -1,0 +1,3 @@
+[MAIN]
+# Lets Pylint resolve "from src..." imports in tests/ and evaluation/.
+source-roots=.
