@@ -21,15 +21,19 @@ STOPWORDS = frozenset(
 
 
 def tokenize(text):
+    """Split text into lowercase words and numbers, without stopwords."""
     return [w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOPWORDS]
 
 
 def load_corpus(path=CORPUS):
+    """Read the processed provisions, one JSON record per line."""
     with Path(path).open(encoding="utf-8") as handle:
         return [json.loads(line) for line in handle if line.strip()]
 
 
-class KeywordSearch:
+class KeywordSearch:  # pylint: disable=too-few-public-methods
+    """BM25 index over a list of provision records."""
+
     def __init__(self, records):
         self.records = records
         # The first line repeats the document name everywhere, so index title + body only.

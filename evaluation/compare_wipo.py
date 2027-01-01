@@ -36,6 +36,7 @@ PASSAGES = {
 
 
 def passage(text, start, end):
+    """Return the text from the start pattern up to the end pattern."""
     first = re.search(start, text)
     if not first:
         raise ValueError(f"Start not found in WIPO text: {start}")
@@ -46,6 +47,7 @@ def passage(text, start, end):
 
 
 def words(text):
+    """Return lowercase words without accents or clause labels."""
     text = unicodedata.normalize("NFKD", text.lower().replace("\u00ad", " "))
     text = "".join(c for c in text if not unicodedata.combining(c))
     text = re.sub(r"\(\s*\w{1,4}\s*\)", " ", text)  # drop clause labels such as (1) or (iv)
@@ -53,6 +55,7 @@ def words(text):
 
 
 def differences(constitute, wipo):
+    """Yield (words before, Constitute words, WIPO words) for each difference."""
     a, b = words(constitute), words(wipo)
     for op, i1, i2, j1, j2 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
         # Skip pure spacing differences such as "ofParliament".
@@ -61,6 +64,7 @@ def differences(constitute, wipo):
 
 
 def main():
+    """Print the differences for every Article in PASSAGES."""
     wipo = WIPO.read_text(encoding="utf-8")
     records = [json.loads(line) for line in ARTICLES.read_text(encoding="utf-8").splitlines()]
     articles = {r["metadata"]["number"]: r["text"].split("\n\n", 1)[1]
