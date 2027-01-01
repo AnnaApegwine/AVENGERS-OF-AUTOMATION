@@ -1,6 +1,15 @@
 # Evaluation
 
-Set up with `pip install -r requirements.txt`, then run from the repository root:
+Use Python 3.12, 3.13 or 3.14. Python 3.15 does not work yet, because `chromadb` cannot be installed on it.
+Set up from the repository root (Windows PowerShell):
+
+```
+py -3.14 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+In VS Code, choose `.venv` with **Python: Select Interpreter**. Then run from the repository root:
 
 | Command | What it does |
 |---|---|
