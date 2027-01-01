@@ -8,8 +8,9 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from retrieval.keyword_search import CORPUS, KeywordSearch, load_corpus  # noqa: E402
+sys.path.insert(0, str(ROOT))
+# pylint: disable=wrong-import-position,import-error
+from src.retrieval.keyword_search import CORPUS, KeywordSearch, load_corpus  # noqa: E402
 
 QUESTIONS = ROOT / "evaluation" / "questions.json"
 OUTPUT = ROOT / "evaluation" / "results" / "s1_keyword_search.json"
@@ -17,6 +18,7 @@ TOP_K = 5
 
 
 def evaluate(engine, questions, k=TOP_K):
+    """Return the summary scores and one result row per question."""
     rows = []
     for item in questions:
         found = [record["metadata"]["citation"] for record, _ in engine.search(item["question"], k)]
@@ -32,6 +34,7 @@ def evaluate(engine, questions, k=TOP_K):
 
 
 def main():
+    """Run S1 on every question, save the results and list the misses."""
     questions = json.loads(QUESTIONS.read_text(encoding="utf-8"))
     summary, rows = evaluate(KeywordSearch(load_corpus()), questions)
     result = {"system": "S1 keyword search (BM25)", "run_date": date.today().isoformat(),
