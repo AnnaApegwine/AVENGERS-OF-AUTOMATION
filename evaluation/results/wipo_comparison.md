@@ -4,6 +4,9 @@
 - **Compared:** Constitute "Ghana 1992 (rev. 1996)" with WIPO Lex GH014 (Act 527 of 1996, then the 1992 text)
 - **Method:** `python evaluation/compare_wipo.py` lists word differences; Claude Code read each one against the WIPO text. Clause labels such as (1) or (a) were not compared. A team member should confirm the three errors below.
 
+> **Update, 1 January 2027:** the three errors below were confirmed on the OSP scan of Act 527 and are
+> now corrected in the processed text. "Constitute says" describes the source as published.
+
 ## Result
 
 Ten Articles were compared in full. Eight match apart from small wording differences. **Articles 8 and 166 contain errors.** The Act 527 changes in the other five amended Articles were also checked, which found an **error in Article 211**.

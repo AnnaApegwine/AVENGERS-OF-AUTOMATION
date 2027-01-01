@@ -16,13 +16,20 @@ DOCUMENT = "Constitution of the Republic of Ghana, 1992 (rev. 1996)"
 # Articles changed by the Constitution of the Republic of Ghana (Amendment) Act, 1996.
 AMENDED_BY_ACT_527 = {8, 9, 112, 114, 166, 199, 201, 206, 211}
 
-# Places where Constitute's wording differs from Act 527. The text is left as published
-# and the record is flagged. Evidence: evaluation/results/wipo_comparison.md
-KNOWN_ISSUES = {
-    8: 'Clause (2)(a) should read "Ambassador or High Commissioner", not "of".',
-    166: 'Clause (1) should say "eighteen members", not "fifteen" (Act 527, section 5).',
-    211: 'Paragraph (a) should read "a chairman who shall be the President or his nominee" '
-         '(Act 527, section 9).',
+# Places where Constitute's wording differs from Act 527. Each was read on the page images of
+# data/source/Constitution Of Ghana.pdf (the OSP scan). The source file is never changed: the
+# new wording is applied to the processed text, and the record keeps a note of both wordings.
+OVERRIDES = {
+    8: {"clause": "8(2)(a)", "authority": "Act 527 (1996), section 1", "pdf_page": 1,
+        "old": "Ambassador of High Commissioner",
+        "new": "Ambassador or High Commissioner"},
+    166: {"clause": "166(1)", "authority": "Act 527 (1996), section 5(b)", "pdf_page": 2,
+          "old": "shall consist of fifteen members",
+          "new": "shall consist of eighteen members"},
+    211: {"clause": "211(a)", "authority": "Act 527 (1996), section 9", "pdf_page": 3,
+          "old": "a chairman who shall be appointed by the President acting in consultation "
+                 "with the Council of State;",
+          "new": "a chairman who shall be the President or his nominee;"},
 }
 
 
@@ -123,12 +130,22 @@ def parse(html):
     return provisions
 
 
-def to_record(provision):
+def apply_override(body, override):
+    """Replace the old wording, which must appear exactly once, with the new wording."""
+    if body.count(override["old"]) != 1:
+        raise ValueError(f"Override for {override['clause']} no longer matches the source text")
+    return body.replace(override["old"], override["new"])
+
+
+def to_record(provision, corrected=True):
     """Turn a provision into the id, text and metadata saved to the JSONL file."""
     kind, number = provision["kind"], provision["number"]
     prefix = {"article": "art", "schedule_section": "sched1", "oath": "oath"}.get(kind)
     amended = kind == "article" and number in AMENDED_BY_ACT_527
+    override = OVERRIDES.get(number) if kind == "article" and corrected else None
     body = "\n".join(provision["lines"])
+    if override:
+        body = apply_override(body, override)
     heading = " | ".join([DOCUMENT, provision["chapter"],
                           f"{provision['citation']}: {provision['title']}"])
     return {
@@ -140,15 +157,18 @@ def to_record(provision):
             "chapter": provision["chapter"], "clauses": provision["clauses"],
             "amended_by": "Act 527 (1996)" if amended else None,
             "words": len(body.split()), "source": "Constitute Project",
-            "known_issue": KNOWN_ISSUES.get(number) if kind == "article" else None,
+            "override": override,
         },
     }
 
 
-def load_records(source=SOURCE):
-    """Read the saved Constitute file and return one record per provision."""
+def load_records(source=SOURCE, corrected=True):
+    """Read the saved Constitute file and return one record per provision.
+
+    corrected=False gives the wording exactly as Constitute published it.
+    """
     html = json.loads(Path(source).read_text(encoding="utf-8"))["html"]
-    return [to_record(provision) for provision in parse(html)]
+    return [to_record(provision, corrected) for provision in parse(html)]
 
 
 def main():

@@ -1,8 +1,21 @@
-pymupdf
-python-dotenv
-sentence-transformers
-chromadb
-rank-bm25
-numpy
-pandas
-pytest
+# Tested together on Python 3.14 (Windows, CPU only), 1 January 2027.
+# These versions also install on Python 3.12 and 3.13, but were not run there.
+# They do not install on Python 3.10 or 3.11.
+
+# Used by S1, S2, S3, the evaluation scripts and the tests
+rank-bm25==0.2.2
+numpy==2.6.0
+requests==2.34.2
+torch==2.16.0
+transformers==5.27.1
+sentence-transformers==6.3.0
+sentencepiece==0.2.3
+protobuf==7.37.1
+matplotlib==3.11.2
+pytest==9.2.0
+
+# Listed earlier by the team, but not imported by any code yet
+pymupdf==2.3
+python-dotenv==1.2.5
+chromadb==1.5.9
+pandas==3.1.2

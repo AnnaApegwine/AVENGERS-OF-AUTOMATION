@@ -1,6 +1,6 @@
 {
   "system": "S1 keyword search (BM25)",
-  "run_date": "2026-12-31",
+  "run_date": "2027-01-01",
   "corpus": "data/processed/constitute_1996_articles.jsonl",
   "questions": 24,
   "summary": {

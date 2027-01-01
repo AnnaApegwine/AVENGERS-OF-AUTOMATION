@@ -31,3 +31,5 @@ data/vector_store/
 
 # Logs
 *.log
+# Cached embeddings (rebuilt automatically)
+data/processed/*.npy

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from src.ingestion.load_constitute import AMENDED_BY_ACT_527, OUTPUT, load_records
+from src.ingestion.load_constitute import AMENDED_BY_ACT_527, OUTPUT, OVERRIDES, load_records
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -50,14 +50,21 @@ def test_act_527_wording_is_present(articles):
     assert flagged == AMENDED_BY_ACT_527
 
 
-def test_known_source_errors_are_flagged(articles):
-    """Articles where Constitute differs from Act 527 carry a warning."""
-    # If Constitute corrects these, the flag should be removed.
-    assert "fifteen members" in articles[166]["text"]
-    assert "appointed by the President" in articles[211]["text"]
-    assert "Ambassador of High Commissioner" in articles[8]["text"]
-    flagged = {n for n, a in articles.items() if a["metadata"]["known_issue"]}
-    assert flagged == {8, 166, 211}
+def test_source_errors_are_corrected_and_documented(articles):
+    """Articles 8, 166 and 211 carry Act 527's wording, and nothing else was changed."""
+    # If Constitute corrects these, load_records() fails and the override should be removed.
+    published = {r["id"]: r for r in load_records(corrected=False)}
+    assert set(OVERRIDES) == {8, 166, 211}
+    for number, article in articles.items():
+        before = published[article["id"]]["text"]
+        if number in OVERRIDES:
+            old, new = OVERRIDES[number]["old"], OVERRIDES[number]["new"]
+            assert old in before and old not in article["text"]
+            assert article["text"] == before.replace(old, new)
+            assert article["metadata"]["override"] == OVERRIDES[number]
+        else:
+            assert article["text"] == before
+            assert article["metadata"]["override"] is None
 
 
 def test_saved_jsonl_matches_the_source(records):
