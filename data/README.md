@@ -31,12 +31,29 @@ which is not stored here.
 
 | File | Made from | Contents |
 |---|---|---|
-| `constitute_1996_articles.jsonl` | `constitute_ghana_1996.json`, by `python src/ingestion/load_constitute.py` | 349 records: the preamble, Articles 1-299, 37 First Schedule sections and 12 oaths |
-| `constitution_chunks.jsonl` | Not recorded: the script is not in this repository | 408 chunks covering Articles 1-299. Nine Articles also have their 1992 wording, marked `"current": false`; leave those out of searches. |
+| `constitute_1996_articles.jsonl` | `constitute_ghana_1996.json`, by `python src/ingestion/load_constitute.py` | **The one text used by S1, S2 and S3.** 349 records: the preamble, Articles 1-299, 37 First Schedule sections and 12 oaths, with the three corrections in section 3 |
+| `chunks.jsonl`, `manifest.json` | `constitute_1996_articles.jsonl`, by `python -m src.corpus build` | Articles 1-299 split into 450 chunks of at most 180 words, not counting the "Article N. Title." heading on each |
+| `constitution_chunks.jsonl` | Not recorded: the script is not in this repository | **Not used by any system.** 408 chunks covering Articles 1-299. Nine Articles also have their 1992 wording, marked `"current": false`; leave those out of searches. |
 
-## 3. Known problems in the Constitute text
+## 3. Corrections to the Constitute text
 
-The Constitute wording is kept as published. Three Articles differ in ways that matter from Act 527
-and carry a `known_issue` note in the processed file: **8, 166 and 211**. `constitution_chunks.jsonl`
-has the correct wording for all three. See
+Three Articles in the Constitute copy differ in ways that matter from Act 527 of 1996. Each was
+checked on the page images of `Constitution Of Ghana.pdf` on 1 January 2027 and corrected by
+`OVERRIDES` in `src/ingestion/load_constitute.py`. The source file is unchanged, and each corrected
+record keeps both wordings in its `override` field.
+
+| Clause | Constitute says | Corrected to | Evidence |
+|---|---|---|---|
+| 8(2)(a) | "Ambassador of High Commissioner" | "Ambassador or High Commissioner" | Act 527, section 1 (PDF page 1) |
+| 166(1) | "fifteen members" | "eighteen members" | Act 527, section 5(b) (PDF page 2) |
+| 211(a) | "a chairman who shall be appointed by the President acting in consultation with the Council of State" | "a chairman who shall be the President or his nominee" | Act 527, section 9 (PDF page 3) |
+
+Smaller wording differences are left as published, including two missing words in Article 8(3). See
 [the WIPO comparison](../evaluation/results/wipo_comparison.md).
+
+## 4. Question sets
+
+Both are drafts written with Claude: [questions.json](../evaluation/questions.json) (24) and
+[questions_draft.csv](questions/questions_draft.csv) (60). See
+[the comparison](../evaluation/question_comparison.md). Two members must check every expected
+Article before the test questions are frozen.
