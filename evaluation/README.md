@@ -21,6 +21,10 @@ In VS Code, choose `.venv` with **Python: Select Interpreter**. Then run from th
 
 S1 ranks provisions by shared words, using BM25 on the Constitute text. It does not write answers.
 
+This section describes `src/retrieval/keyword_search.py`. To run the chunk-based S1, S2 and S3, see
+[the guide](../docs/s1_s2_s3_guide.md). The 24 questions here are compared with the other 60 drafts in
+[question_comparison.md](question_comparison.md).
+
 `questions.json` holds 24 draft questions, each with the Article that should answer it. Claude Code wrote
 them on 31 December 2026, before S1 was first run, and neither they nor S1 were tuned afterwards.
 **The team should review the questions and expected Articles before quoting the scores.**
