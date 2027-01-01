@@ -11,7 +11,7 @@ This directory contains the source and processed data used by the Ghana Constitu
 |---|---|---|---|---|
 | `constitute_ghana_1996.json` | Constitute Project, "Ghana 1992 (rev. 1996)", English. **Source for S1.** | https://www.constituteproject.org/service/html?cons_id=Ghana_1996&lang=en (readable page: https://www.constituteproject.org/constitution/Ghana_1996?lang=en) | 31 December 2026 | Claude Code, for Marcel Yeboah |
 | `wipo_gh014_page_text.txt` | WIPO Lex GH014: text taken from the web page, with page navigation removed. A scan with many recognition errors; used only for checking. | https://www.wipo.int/wipolex/en/legislation/details/9414 | 31 December 2026 | Claude Code, for Marcel Yeboah |
-| `Constitution Of Ghana.pdf` | Scan of Act 527 of 1996 followed by the 1992 Constitution | Reported as the Office of the Special Prosecutor (OSP) website. **Exact URL not confirmed**, see below. | 31 December 2026 | Marcel Yeboah |
+| `Constitution Of Ghana.pdf` | Scan of Act 527 of 1996 followed by the 1992 Constitution | https://osp.gov.gh/media/Resources/constitutionofghana.pdf (Office of the Special Prosecutor, OSP) | 31 December 2026 | Marcel Yeboah |
 
 ### SHA-256 checksums
 
@@ -23,14 +23,9 @@ This directory contains the source and processed data used by the Ghana Constitu
 
 To check one: `sha256sum "data/source/constitute_ghana_1996.json"` (Git Bash) or `Get-FileHash` (PowerShell).
 
-### Open question: where the PDF came from
-
-On 31 December 2026 the Constitution linked from the
-[OSP legal framework page](https://osp.gov.gh/resource_and_publications/legal_framework) was
-https://osp.gov.gh/media/Resources/Ghana_Constitution.pdf. That is a different file (621,718 bytes,
-SHA-256 `cd5a532022fa7b24b39db20096fcc6caad66b22c3e2a90e81fed46b2cd19f9b1`) from the PDF here
-(3,270,928 bytes). The PDF here shares distinctive scanning errors with the WIPO Lex text, so it may be
-WIPO's `gh014en.pdf`. The downloader should confirm the URL from their browser's download history.
+The PDF's source was confirmed on 1 January 2027: the file at the URL above has the same checksum.
+The OSP website also has a different copy, https://osp.gov.gh/media/Resources/Ghana_Constitution.pdf,
+which is not stored here.
 
 ## 2. Processed files
 

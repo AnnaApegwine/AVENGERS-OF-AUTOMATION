@@ -16,7 +16,7 @@ Ten Articles were compared in full. Eight match apart from small wording differe
 | 211(a) | "a chairman who shall be appointed by the President acting in consultation with the Council of State" | "a chairman who shall be the President or his nominee" (section 9) | Wrong rule for who chairs the Armed Forces Council |
 | 8(2)(a) | "Ambassador of High Commissioner" | "Ambassador or High Commissioner" (section 1) | Typing error that blurs two offices |
 
-The copy on the OSP website (https://osp.gov.gh/media/Resources/Ghana_Constitution.pdf) agrees with Act 527 on all three.
+Another copy on the OSP website (https://osp.gov.gh/media/Resources/Ghana_Constitution.pdf) agrees with Act 527 on all three.
 
 ### All ten Articles
 
