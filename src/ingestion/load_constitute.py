@@ -67,58 +67,64 @@ class ConstituteParser(HTMLParser):
             self._kind = None
 
 
+def read_section(text):
+    """Return (kind, chapter number, chapter title) for a top-level heading."""
+    chapter = re.match(r"CHAPTER (\d+)\. (.+)", text)
+    if chapter:
+        return "article", int(chapter[1]), chapter[2]
+    kind = {"PREAMBLE": "preamble", "FIRST SCHEDULE": "schedule_section",
+            "SECOND SCHEDULE": "oath"}[text.upper().split(".")[0]]
+    return kind, None, text
+
+
+def new_provision(section, number, title):
+    """Return an empty provision belonging to the given section."""
+    kind, chapter_no, chapter = section
+    citation = {"preamble": "Preamble", "article": f"Article {number}",
+                "schedule_section": f"First Schedule, section {number}",
+                "oath": f"Second Schedule, oath {number}"}[kind]
+    return {"kind": kind, "number": number, "title": title, "citation": citation,
+            "chapter_no": chapter_no, "chapter": chapter, "lines": [], "clauses": []}
+
+
+def add_line(provision, depth, label, text):
+    """Append one line of body text, noting its number if it is a top-level clause."""
+    if depth == 0 and label.isdigit():
+        provision["clauses"].append(int(label))
+    provision["lines"].append("  " * depth + (f"({label}) " if label else "") + text)
+
+
 def parse(html):
     """Return a list of provisions: preamble, Articles, schedule sections and oaths."""
     parser = ConstituteParser()
     parser.feed(html)
-    provisions, current = [], None
-    area, chapter_no, chapter = None, None, None
-
-    def start(kind, number, title, citation):
-        provision = {
-            "kind": kind, "number": number, "title": title, "citation": citation,
-            "chapter_no": chapter_no, "chapter": chapter, "lines": [], "clauses": [],
-        }
-        provisions.append(provision)
-        return provision
+    provisions, section = [], None
+    accepts_text = False  # False between a chapter or part heading and its first provision
 
     for item in parser.items:
         if item[0] == "line":
-            _, depth, label, text = item
-            if current is None:
-                raise ValueError(f"Text found outside any provision: {text[:80]!r}")
-            if depth == 0 and label.isdigit():
-                current["clauses"].append(int(label))
-            current["lines"].append("  " * depth + (f"({label}) " if label else "") + text)
+            if not accepts_text:
+                raise ValueError(f"Text found outside any provision: {item[3][:80]!r}")
+            add_line(provisions[-1], *item[1:])
             continue
 
         _, tag, text = item
-        if tag == "h2":
-            chapter_match = re.match(r"CHAPTER (\d+)\. (.+)", text)
-            current = None
-            if chapter_match:
-                area, chapter_no, chapter = "article", int(chapter_match[1]), chapter_match[2]
-            else:
-                chapter_no, chapter = None, text
-                area = {"PREAMBLE": "preamble", "FIRST SCHEDULE": "schedule_section",
-                        "SECOND SCHEDULE": "oath"}[text.upper().split(".")[0]]
-                if area == "preamble":
-                    current = start("preamble", None, "Preamble", "Preamble")
-            continue
-
         numbered = re.match(r"(\d+)\. (.+)", text)
-        if not numbered:  # a "Part ..." heading
-            current = None
-            continue
-        number, title = int(numbered[1]), numbered[2]
-        citation = {"article": f"Article {number}",
-                    "schedule_section": f"First Schedule, section {number}",
-                    "oath": f"Second Schedule, oath {number}"}[area]
-        current = start(area, number, title, citation)
+        accepts_text = True
+        if tag == "h2":
+            section = read_section(text)
+            accepts_text = section[0] == "preamble"
+            if accepts_text:
+                provisions.append(new_provision(section, None, "Preamble"))
+        elif numbered:
+            provisions.append(new_provision(section, int(numbered[1]), numbered[2]))
+        else:  # a "Part ..." heading
+            accepts_text = False
     return provisions
 
 
 def to_record(provision):
+    """Turn a provision into the id, text and metadata saved to the JSONL file."""
     kind, number = provision["kind"], provision["number"]
     prefix = {"article": "art", "schedule_section": "sched1", "oath": "oath"}.get(kind)
     amended = kind == "article" and number in AMENDED_BY_ACT_527
@@ -140,20 +146,24 @@ def to_record(provision):
 
 
 def load_records(source=SOURCE):
+    """Read the saved Constitute file and return one record per provision."""
     html = json.loads(Path(source).read_text(encoding="utf-8"))["html"]
     return [to_record(provision) for provision in parse(html)]
 
 
 def main():
+    """Check that Articles 1-299 are all present, then write the JSONL file."""
     records = load_records()
     articles = [r["metadata"]["number"] for r in records if r["metadata"]["kind"] == "article"]
     missing = sorted(set(range(1, 300)) - set(articles))
     if missing or len(articles) != 299:
-        raise SystemExit(f"Expected Articles 1-299 once each; got {len(articles)}, missing {missing}")
+        raise SystemExit(f"Expected Articles 1-299 once each; got {len(articles)}, "
+                         f"missing {missing}")
     with OUTPUT.open("w", encoding="utf-8", newline="\n") as handle:
         for record in records:
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
-    print(f"Wrote {len(records)} records, including all 299 Articles, to {OUTPUT.relative_to(ROOT)}")
+    print(f"Wrote {len(records)} records, including all 299 Articles, "
+          f"to {OUTPUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
